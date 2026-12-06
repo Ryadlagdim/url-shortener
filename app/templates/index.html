@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="text" name="url" placeholder="https://example.com/a/very/long/link" aria-label="URL to shorten" required maxlength="2048">
+  <input type="text" class="alias" name="alias" placeholder="custom alias (optional)" aria-label="Custom alias" maxlength="32">
+  <button>Shorten</button>
+</form>
+{% if created %}<p>Your short link: <a href="{{ url_for('follow', code=created) }}">{{ base }}{{ created }}</a></p>{% endif %}
+{% if links %}
+<table><tr><th>Short</th><th>Destination</th><th>Clicks</th></tr>
+{% for l in links %}<tr><td><a href="{{ url_for('follow', code=l.code) }}">/{{ l.code }}</a></td><td class="url" title="{{ l.url }}">{{ l.url }}</td><td>{{ l.clicks }}</td></tr>{% endfor %}
+</table>
+{% else %}<p class="sub" style="margin-top:20px">No links yet.</p>{% endif %}
+{% endblock %}
