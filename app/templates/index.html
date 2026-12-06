@@ -8,8 +8,8 @@
 </form>
 {% if created %}<p>Your short link: <a href="{{ url_for('follow', code=created) }}">{{ base }}{{ created }}</a></p>{% endif %}
 {% if links %}
-<table><tr><th>Short</th><th>Destination</th><th>Clicks</th></tr>
+<div class="tablewrap"><table><tr><th>Short</th><th>Destination</th><th>Clicks</th></tr>
 {% for l in links %}<tr><td><a href="{{ url_for('follow', code=l.code) }}">/{{ l.code }}</a></td><td class="url" title="{{ l.url }}">{{ l.url }}</td><td>{{ l.clicks }}</td></tr>{% endfor %}
-</table>
+</table></div>
 {% else %}<p class="sub" style="margin-top:20px">No links yet.</p>{% endif %}
 {% endblock %}
